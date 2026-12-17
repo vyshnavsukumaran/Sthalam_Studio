@@ -332,12 +332,14 @@ a {
 
 .rg-hero {
   position: relative;
+  height: 225svh;
   background: var(--dark);
   color: var(--white);
 }
 
 .rg-hero__pin {
-  position: relative;
+  position: sticky;
+  top: 0;
   height: 100svh;
   display: flex;
   flex-direction: column;
@@ -375,8 +377,6 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: 50% 22%;
-  transform: scale(1.08);
-  will-change: transform;
 }
 
 .rg-hero__video {
@@ -803,13 +803,12 @@ a {
   font-weight: 400;
   line-height: 1.24;
   letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 
 .rg-quote__word {
   display: inline-block;
   opacity: 0.14;
-  filter: blur(4px);
+  filter: blur(3px);
   transform: translate3d(0, 12px, 0);
 }
 
@@ -1533,6 +1532,14 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .rg-hero {
+    height: 100svh;
+  }
+
+  .rg-hero__pin {
+    position: relative;
   }
 
   .rg-hero__frame {

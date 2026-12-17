@@ -22,6 +22,7 @@ export function QuoteSection() {
     const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const coarseMq = window.matchMedia("(pointer: coarse)");
     const wordState = new Array<string>(wordEls.length).fill("");
+    const wordBlurState = new Array<string>(wordEls.length).fill("");
     let lastOutSide: "above" | "below" | "in" | "" = "";
 
     const applyReduced = () => {
@@ -31,10 +32,16 @@ export function QuoteSection() {
         el.style.opacity = "1";
         el.style.filter = "none";
         el.style.transform = "none";
-        el.style.willChange = "auto";
         wordState[i] = "reduced";
+        wordBlurState[i] = "none";
       }
       lastOutSide = "";
+    };
+
+    const setWordBlur = (el: HTMLElement, idx: number, blurValue: string) => {
+      if (wordBlurState[idx] === blurValue) return;
+      wordBlurState[idx] = blurValue;
+      el.style.filter = blurValue;
     };
 
     const renderAtCurrentScroll = () => {
@@ -60,7 +67,8 @@ export function QuoteSection() {
       }
 
       const progress = clamp((-rect.top + leadIn) / (travel + leadIn), 0, 1);
-      const maxBlur = coarseMq.matches ? 4 : 6;
+      const isCoarse = coarseMq.matches;
+      const maxBlur = isCoarse ? 3 : 5;
       const finishAt = 0.85;
       const wordWindow = 0.18;
       const count = wordEls.length;
@@ -74,26 +82,30 @@ export function QuoteSection() {
         if (rawT >= 1) {
           if (wordState[i] === "done") continue;
           el.style.opacity = "1";
-          el.style.filter = "none";
+          setWordBlur(el, i, "none");
           el.style.transform = "translate3d(0, 0px, 0)";
-          el.style.willChange = "auto";
           wordState[i] = "done";
         } else if (rawT <= 0) {
           if (wordState[i] === "idle") continue;
           el.style.opacity = "0.14";
-          el.style.filter = `blur(${maxBlur}px)`;
+          setWordBlur(el, i, `blur(${maxBlur}px)`);
           el.style.transform = "translate3d(0, 12px, 0)";
-          el.style.willChange = "auto";
           wordState[i] = "idle";
         } else {
           const eased = easeOutCubic(rawT);
           const stepKey = Math.round(eased * 100).toString();
           if (wordState[i] === stepKey) continue;
-          const blurPx = (1 - eased) * maxBlur;
-          el.style.willChange = "transform, opacity";
           el.style.opacity = (0.14 + 0.86 * eased).toFixed(3);
-          el.style.filter = blurPx < 0.25 ? "none" : `blur(${blurPx.toFixed(1)}px)`;
           el.style.transform = `translate3d(0, ${((1 - eased) * 12).toFixed(1)}px, 0)`;
+
+          // Quantize blur into 3 coarse steps so glyph caches aren't invalidated every frame
+          let blurVal = "none";
+          if (eased < 0.35) {
+            blurVal = `blur(${maxBlur}px)`;
+          } else if (eased < 0.72) {
+            blurVal = `blur(${(maxBlur * 0.45).toFixed(1)}px)`;
+          }
+          setWordBlur(el, i, blurVal);
           wordState[i] = stepKey;
         }
       }
