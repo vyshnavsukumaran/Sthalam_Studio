@@ -2,16 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ClosingPlate } from "@/components/ClosingPlate";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { site, type StudioSpace } from "@/data/content";
 
 interface SpaceDetailViewProps {
   space: StudioSpace;
-  prevSpace: StudioSpace;
-  nextSpace: StudioSpace;
 }
 
-export function SpaceDetailView({ space, prevSpace, nextSpace }: SpaceDetailViewProps) {
+export function SpaceDetailView({ space }: SpaceDetailViewProps) {
   const whatsappHref = `${site.whatsappHref}?text=${encodeURIComponent(
     `Hi Sthalam, I would like to book ${space.title}.`,
   )}`;
@@ -83,34 +82,7 @@ export function SpaceDetailView({ space, prevSpace, nextSpace }: SpaceDetailView
           </div>
         </section>
 
-        <section className="sp-specs" aria-labelledby="specs-heading">
-          <div className="sp-shell">
-            <div className="sp-specs__grid">
-              <div>
-                <p className="sp-eyebrow">Included setup</p>
-                <h2 id="specs-heading" className="sp-specs__title">
-                  Ready in {space.title}
-                </h2>
-              </div>
-              <ul className="sp-specs__list">
-                {space.specs.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <nav className="sp-pager" aria-label="Other studio spaces">
-              <Link href={`/spaces/${prevSpace.slug}`} className="sp-pager__link">
-                <span className="sp-pager__dir">Previous space</span>
-                <span className="sp-pager__name">← {prevSpace.title}</span>
-              </Link>
-              <Link href={`/spaces/${nextSpace.slug}`} className="sp-pager__link sp-pager__link--right">
-                <span className="sp-pager__dir">Next space</span>
-                <span className="sp-pager__name">{nextSpace.title} →</span>
-              </Link>
-            </nav>
-          </div>
-        </section>
+        <ClosingPlate />
       </main>
     </div>
   );

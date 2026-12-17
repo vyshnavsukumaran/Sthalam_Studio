@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { Chrome, type DossierTabKey } from "@/components/Chrome";
+import { Chrome } from "@/components/Chrome";
 import { ClosingPlate } from "@/components/ClosingPlate";
+import { FaqSection } from "@/components/FaqSection";
 import { QuoteSection } from "@/components/QuoteSection";
 import { RoomsJourney } from "@/components/RoomsJourney";
 import { StudioPrologue } from "@/components/StudioPrologue";
@@ -24,32 +24,19 @@ const structuredData = {
 };
 
 export default function Home() {
-  const [dossierOpen, setDossierOpen] = useState(false);
-  const [dossierTab, setDossierTab] = useState<DossierTabKey>("floor");
-
-  const openDossier = (tab: DossierTabKey = "floor") => {
-    setDossierTab(tab);
-    setDossierOpen(true);
-  };
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <Chrome
-        dossierOpen={dossierOpen}
-        dossierTab={dossierTab}
-        onOpenDossier={openDossier}
-        onCloseDossier={() => setDossierOpen(false)}
-        onChangeDossierTab={setDossierTab}
-      />
+      <Chrome />
 
       <main id="main">
         <StudioPrologue />
         <QuoteSection />
         <RoomsJourney />
+        <FaqSection />
         <ClosingPlate />
       </main>
     </>

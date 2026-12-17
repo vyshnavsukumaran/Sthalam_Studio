@@ -332,3 +332,59 @@ export const closing = {
   cta: "Book on WhatsApp",
   address: "Vazhakkala, Kochi · Kerala, India",
 };
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const faqs = {
+  eyebrow: "Questions & bookings",
+  heading: "Before you call the crew.",
+  intro: "Everything you need to know about our three studio floors, included kit, power backup, and timings in Vazhakkala, Kochi.",
+  items: [
+    {
+      id: "spaces",
+      question: "What spaces are available to book at Sthalam?",
+      answer:
+        "Sthalam offers three dedicated spaces under one roof in Vazhakkala, Kochi: Shooting Sthalam (blacked-out commercial cyclorama floor), Podcast Sthalam (three-camera multi-set podcast studio), and Makeup Sthalam (private air-conditioned vanity, hair, and wardrobe suite).",
+    },
+    {
+      id: "included-gear",
+      question: "Are lighting, cameras, and microphones included?",
+      answer:
+        "Yes. Shooting Sthalam includes Amaran 300C RGB lights, Godox QT600 flashes, softboxes, modifiers, and a Sony wireless trigger. Podcast Sthalam includes three Sony A7M3 cameras, prime and zoom lenses, four Rode PodMics, and Zoom PodTrak P8 recording assistance.",
+    },
+    {
+      id: "timings-booking",
+      question: "What are your studio hours and how do I reserve a slot?",
+      answer:
+        "The studio operates from 6 AM to 9 PM strictly by prior booking. Message us on WhatsApp at +91 79072 46109 with your preferred date, shoot hours, and selected space before finalizing your schedule.",
+    },
+    {
+      id: "power-backup",
+      question: "Do you have generator backup during power interruptions?",
+      answer:
+        "Yes. Our generator backup supports all in-house studio lighting and equipment for up to 30 minutes. If your production brings heavy external lights, please arrange dedicated backup for that rig.",
+    },
+    {
+      id: "outside-gear",
+      question: "Can we bring our own cameras, lenses, or props?",
+      answer:
+        "Of course. You are welcome to bring additional cameras, modifiers, or set props onto the floor. Any outside hired equipment remains your crew's responsibility during the session.",
+    },
+    {
+      id: "backdrops-overtime",
+      question: "How do paper backdrops and sessions longer than four hours work?",
+      answer:
+        "Acrylic backdrop sheets are included with floor bookings, while freshly cut seamless paper rolls are billed per foot. Sessions running beyond four hours carry a cleaning and utilities fee scaled to crew size.",
+    },
+    {
+      id: "prep-amenities",
+      question: "Is there a private makeup room and refreshments on site?",
+      answer:
+        "Yes. Makeup Sthalam connects directly to the main shooting floor with twin illuminated vanity mirrors, dual styling chairs, velvet lounge seating, and dedicated power outlets. Tea and coffee are available via our on-site vending machine.",
+    },
+  ] satisfies FaqItem[],
+};

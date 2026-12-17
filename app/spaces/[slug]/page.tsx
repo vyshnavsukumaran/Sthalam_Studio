@@ -29,12 +29,8 @@ export async function generateMetadata({ params }: SpacePageProps): Promise<Meta
 
 export default async function SpacePage({ params }: SpacePageProps) {
   const { slug } = await params;
-  const idx = studioSpaces.findIndex((item) => item.slug === slug);
-  if (idx < 0) notFound();
+  const space = studioSpaces.find((item) => item.slug === slug);
+  if (!space) notFound();
 
-  const space = studioSpaces[idx];
-  const prevSpace = studioSpaces[(idx - 1 + studioSpaces.length) % studioSpaces.length];
-  const nextSpace = studioSpaces[(idx + 1) % studioSpaces.length];
-
-  return <SpaceDetailView space={space} prevSpace={prevSpace} nextSpace={nextSpace} />;
+  return <SpaceDetailView space={space} />;
 }
