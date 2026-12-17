@@ -12,6 +12,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/data/content";
 import "./globals.css";
 
+
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -20,12 +21,14 @@ const serif = Cormorant_Garamond({
   display: "swap",
 });
 
+
 const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });
+
 
 const inst = Instrument_Sans({
   subsets: ["latin"],
