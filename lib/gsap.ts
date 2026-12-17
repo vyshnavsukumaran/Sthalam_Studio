@@ -9,4 +9,5 @@ if (typeof window !== "undefined") {
   ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
+
 export { gsap, ScrollTrigger, useGSAP };
