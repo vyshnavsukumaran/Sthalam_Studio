@@ -32,6 +32,14 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
 body {
   margin: 0;
   background: var(--dark);
@@ -801,9 +809,8 @@ a {
 .rg-quote__word {
   display: inline-block;
   opacity: 0.14;
-  filter: blur(6px);
-  transform: translate3d(0, 10px, 0);
-  will-change: opacity, filter, transform;
+  filter: blur(4px);
+  transform: translate3d(0, 12px, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1458,6 +1465,21 @@ a {
 }
 
 @media (max-width: 600px) {
+  .rg-topbar.is-light::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .rg-dockBtn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(13, 73, 94, 0.94);
+  }
+
+  .rg-dock.is-light .rg-dockBtn {
+    background: rgba(255, 255, 255, 0.96);
+  }
+
   .st-faq__trigger {
     grid-template-columns: 28px minmax(0, 1fr) 18px;
     gap: 12px;

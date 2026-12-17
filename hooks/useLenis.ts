@@ -29,8 +29,13 @@ export function useLenis(lerp = 0.1) {
     if (!sharedLenis) {
       const lenis = new Lenis({
         lerp,
+        smoothWheel: true,
         wheelMultiplier: 0.95,
-        touchMultiplier: 1.1,
+        syncTouch: true,
+        syncTouchLerp: 0.085,
+        touchInertiaExponent: 1.5,
+        touchMultiplier: 1.05,
+        autoResize: true,
       });
 
       lenis.on("scroll", ScrollTrigger.update);

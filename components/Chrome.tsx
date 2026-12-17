@@ -10,16 +10,20 @@ export function Chrome() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const checkTheme = () => {
-      setScrolled(window.scrollY > 80);
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-theme]"));
+    let rafId = 0;
+    let lastTop: boolean | null = null;
+    let lastBottom: boolean | null = null;
+    let lastScrolled: boolean | null = null;
 
-      const sections = document.querySelectorAll<HTMLElement>("[data-theme]");
+    const checkTheme = () => {
+      const isScrolled = window.scrollY > 80;
       const topProbe = 36;
       const bottomProbe = window.innerHeight - 40;
       let isTopLight = false;
       let isBottomLight = false;
 
-      sections.forEach((sec) => {
+      for (const sec of sections) {
         const rect = sec.getBoundingClientRect();
         if (rect.top <= topProbe && rect.bottom >= topProbe) {
           isTopLight = sec.dataset.theme === "light";
@@ -27,18 +31,37 @@ export function Chrome() {
         if (rect.top <= bottomProbe && rect.bottom >= bottomProbe) {
           isBottomLight = sec.dataset.theme === "light";
         }
-      });
+      }
 
-      setTopLight(isTopLight);
-      setBottomLight(isBottomLight);
+      if (isScrolled !== lastScrolled) {
+        lastScrolled = isScrolled;
+        setScrolled(isScrolled);
+      }
+      if (isTopLight !== lastTop) {
+        lastTop = isTopLight;
+        setTopLight(isTopLight);
+      }
+      if (isBottomLight !== lastBottom) {
+        lastBottom = isBottomLight;
+        setBottomLight(isBottomLight);
+      }
+    };
+
+    const scheduleCheck = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        checkTheme();
+      });
     };
 
     checkTheme();
-    window.addEventListener("scroll", checkTheme, { passive: true });
-    window.addEventListener("resize", checkTheme);
+    window.addEventListener("scroll", scheduleCheck, { passive: true });
+    window.addEventListener("resize", scheduleCheck, { passive: true });
     return () => {
-      window.removeEventListener("scroll", checkTheme);
-      window.removeEventListener("resize", checkTheme);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleCheck);
+      window.removeEventListener("resize", scheduleCheck);
     };
   }, []);
 

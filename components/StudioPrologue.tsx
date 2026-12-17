@@ -62,7 +62,7 @@ export function StudioPrologue() {
             start: "top top",
             end: "+=140%",
             pin: ".rg-hero__pin",
-            scrub: 0.75,
+            scrub: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
@@ -130,7 +130,7 @@ export function StudioPrologue() {
               loop
               autoPlay
               playsInline
-              preload="auto"
+              preload="metadata"
               aria-hidden="true"
               onError={() => setVideoFailed(true)}
               className="rg-hero__img rg-hero__video"
