@@ -12,7 +12,6 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/data/content";
 import "./globals.css";
 
-
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500"],
