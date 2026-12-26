@@ -1,12 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight } from "next/font/google";
+import { Inter, Lilita_One, Manrope } from "next/font/google";
 import { site } from "@/data/content";
 import "./globals.css";
 
-const sans = Inter_Tight({
+const sans = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const display = Manrope({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const logoFont = Lilita_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-logo",
   display: "swap",
 });
 
@@ -46,7 +60,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} bg-background`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${sans.variable} ${display.variable} ${logoFont.variable} bg-background`} data-scroll-behavior="smooth">
       <body className="font-sans">
         <a className="skip" href="#main">Skip to content</a>
         {children}

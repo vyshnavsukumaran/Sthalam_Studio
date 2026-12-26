@@ -180,7 +180,7 @@ export const studioSpaces: StudioSpace[] = [
     coverImage: "/media/spaces/shooting/shooting-01.jpg",
     coverAlt: "Shooting Sthalam blacked-out floor with yellow cyclorama backdrop and lighting modifiers",
     description:
-      "A blacked-out cyclorama and backdrop floor wired for fashion lookbooks, product campaigns, and commercial video in Vazhakkala, Kochi. In-house Amaran RGB lights, Godox strobes, softboxes, and 30-minute generator backup are included.",
+      "Step into a spacious 610 sq. ft. L-shaped shooting floor with a generous 13-foot ceiling height, thoughtfully built for seamless commercial shoots, fashion editorials, music videos, and product photography. Featuring an integrated cyclorama wall, the space comes fully equipped with 6 continuous lights, 4 professional flashes, 13 color backdrop options, and curated props—making it a complete, versatile studio designed to bring any creative vision to life.",
     specs: [
       "2 × Amaran 300C RGB lights + 2 × Godox QT600 flashes",
       "Godox AD200 / SL200 / LC500R units included",
@@ -217,7 +217,7 @@ export const studioSpaces: StudioSpace[] = [
     coverImage: "/media/spaces/podcast/podcast-01.jpg",
     coverAlt: "Podcast Sthalam terracotta ribbed arch backdrop with twin velvet armchairs and broadcast microphones",
     description:
-      "A three-camera interview and video podcast studio with interchangeable architectural arch backdrops: warm terracotta timber, matte obsidian & crimson drapes, and textured cyan relief. Three Sony A7M3 cameras, four Rode PodMics, and Zoom PodTrak P8 recording assistance come included.",
+      "Designed for creators who value both crisp acoustics and visual variety, our 350 sq. ft. podcast studio is a fully soundproofed, spacious area ready for interviews, video podcasts, and reels. It comes equipped with 4 studio lights and offers 7+ customizable setups along with multiple backdrop options, allowing you to effortlessly switch the look and feel of your content. With professional audio and multi-camera upgrades available on request, it is an all-in-one space tailored to elevate your production.",
     specs: [
       "3 × Sony A7M3 cameras on dedicated studio tripods",
       "2 × Sony 55mm f/1.8, 2 × 85mm Batis, Sigma 24-70mm DG DN II",
@@ -290,7 +290,7 @@ export const studioSpaces: StudioSpace[] = [
     coverImage: "/media/spaces/makeup/makeup-01.jpg",
     coverAlt: "Makeup Sthalam private dressing suite with twin illuminated vanity mirrors and lounge sofa",
     description:
-      "A private, air-conditioned hair, makeup, and wardrobe changing room right beside the shooting floor. Designed for calm artist prep between lighting changes without sharing main floor space.",
+      "Prepare comfortably in our spacious makeup room, thoughtfully designed to give artists and talent plenty of freedom and ease before stepping in front of the camera. Featuring two separate lighted vanity mirrors for clear, even facial lighting, the space also includes a dedicated changing area—making it a convenient, private spot for seamless styling and prep throughout your shoot.",
     specs: [
       "Twin illuminated vanity mirrors with balanced true-colour LEDs",
       "Dual hydraulic styling chairs and wide counter workspace",

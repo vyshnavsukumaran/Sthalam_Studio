@@ -12,13 +12,11 @@ export function SpaceDetailView({ space }: { space: StudioSpace }) {
         <div className="space-head">
           <Link href="/#story" className="all-spaces">← All spaces</Link>
           <h1>{space.title}</h1>
-          <p className="eyebrow">{space.subtitle}</p>
         </div>
         <section className="space-gallery" aria-label={`${space.title} photographs`}>
           {space.gallery.map((photo, index) => (
             <figure key={photo.src}>
               <Image src={photo.src} alt={photo.alt} width={2200} height={space.slug === "podcast" ? 1342 : 1237} sizes={index === 0 ? "100vw" : "(max-width: 680px) 100vw, 50vw"} preload={index === 0} />
-              <figcaption>{photo.title}</figcaption>
             </figure>
           ))}
         </section>

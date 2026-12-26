@@ -95,7 +95,7 @@ export function Chrome({ space }: { space?: string }) {
         ))}
       </nav>
       <Link href={space ? "/" : "#hero"} aria-label="Sthalam Studio Floors home" className="masthead-logo" onClick={() => setMenuOpen(false)}>
-        <Image src="/logo/sthalam-brand.svg" alt={site.fullName} width={820} height={470} unoptimized preload />
+        <Image src="/logo/sthalam-on-brand.svg" alt={site.fullName} width={820} height={470} unoptimized preload />
       </Link>
       <div className="utilities">
         <a className="pill booking" href={booking} target="_blank" rel="noopener noreferrer" aria-label={`Book ${space ?? "a studio"} on WhatsApp`}>

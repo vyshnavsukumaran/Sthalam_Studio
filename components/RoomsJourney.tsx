@@ -1,18 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ExploreSection } from "@/components/ExploreSection";
 import { studioSpaces } from "@/data/content";
 
 const sets = studioSpaces.flatMap((space) => space.gallery);
-const AUTO_ADVANCE_MS = 5000;
+const AUTO_ADVANCE_MS = 3000;
+const SWIPE_THRESHOLD = 40;
 
 export function RoomsJourney() {
   const [index, setIndex] = useState(0);
-  function step(delta: number) {
-    setIndex((current) => (current + delta + sets.length) % sets.length);
-  }
+  const startX = useRef<number | null>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -22,6 +21,19 @@ export function RoomsJourney() {
     return () => window.clearTimeout(timer);
   }, [index]);
 
+  function onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    startX.current = e.clientX;
+  }
+
+  function onPointerUp(e: React.PointerEvent<HTMLDivElement>) {
+    if (startX.current === null) return;
+    const delta = e.clientX - startX.current;
+    startX.current = null;
+    if (Math.abs(delta) >= SWIPE_THRESHOLD) {
+      setIndex((current) => (current + (delta < 0 ? 1 : -1) + sets.length) % sets.length);
+    }
+  }
+
   return (
     <>
       <ExploreSection />
@@ -30,17 +42,15 @@ export function RoomsJourney() {
           <p className="eyebrow">Sthalam Gallery</p>
           <h2>One studio, three sets</h2>
         </div>
-        <div className="set-stage">
+        <div
+          className="set-stage"
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => { startX.current = null; }}
+        >
           {sets.map((set, i) => (
-            <Image key={set.src} src={set.src} alt={set.alt} aria-hidden={i !== index} data-active={i === index} fill sizes="100vw" />
+            <Image key={set.src} src={set.src} alt={set.alt} aria-hidden={i !== index} data-active={i === index} fill sizes="100vw" draggable={false} />
           ))}
-          <div className="set-content">
-            <h3 key={index} aria-live="polite" aria-atomic="true">{sets[index].title}</h3>
-          </div>
-          <div className="carousel-controls">
-            <button type="button" className="pill" aria-label="Previous set" onClick={() => step(-1)}>←</button>
-            <button type="button" className="pill" aria-label="Next set" onClick={() => step(1)}>→</button>
-          </div>
         </div>
       </section>
     </>

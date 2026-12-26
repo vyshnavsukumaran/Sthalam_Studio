@@ -17,7 +17,7 @@ export function ClosingPlate({ space }: { space?: string }) {
         {" · "}<a className="contact-social" href={site.instagramHref} target="_blank" rel="noopener noreferrer">Instagram</a>
       </p>
       <Link className="footer-logo" href={space ? "/" : "#hero"}>
-        <Image src="/logo/sthalam-brand.svg" alt="Sthalam Studio Floors home" width={820} height={470} unoptimized />
+        <Image src="/logo/sthalam-on-brand.svg" alt="Sthalam Studio Floors home" width={820} height={470} unoptimized />
       </Link>
       <div className="footer-line">
         <a href={site.mapHref} target="_blank" rel="noopener noreferrer">{closing.address}</a>

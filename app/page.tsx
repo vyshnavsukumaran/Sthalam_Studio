@@ -1,7 +1,7 @@
 import { Chrome } from "@/components/Chrome";
 import { ClosingPlate } from "@/components/ClosingPlate";
 import { FaqSection } from "@/components/FaqSection";
-import { QuoteSection } from "@/components/QuoteSection";
+import { WhySthalam } from "@/components/WhySthalam";
 import { RoomsJourney } from "@/components/RoomsJourney";
 import { StudioPrologue } from "@/components/StudioPrologue";
 import { site } from "@/data/content";
@@ -32,7 +32,7 @@ export default function Home() {
 
       <main id="main">
         <StudioPrologue />
-        <QuoteSection />
+        <WhySthalam />
         <RoomsJourney />
         <FaqSection />
       </main>

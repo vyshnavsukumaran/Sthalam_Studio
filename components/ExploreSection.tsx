@@ -11,7 +11,6 @@ export function ExploreSection() {
             <Image src={space.coverImage} alt={space.coverAlt} fill sizes="(max-width: 680px) 100vw, 33vw" />
           </div>
           <div className="space-label">
-            <span className="eyebrow">{space.subtitle}</span>
             <h2>{space.title}</h2>
           </div>
         </Link>
