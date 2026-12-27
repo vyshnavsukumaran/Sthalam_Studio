@@ -283,6 +283,12 @@ export const studioSpaces: StudioSpace[] = [
         alt: "Makeup Sthalam private dressing suite with twin illuminated vanity mirrors, two black styling chairs and a green velvet sofa",
       },
       {
+        src: "/media/spaces/makeup/makeup-vanity.jpg",
+        title: "Vanity Stations",
+        subtitle: "TWIN ILLUMINATED VANITY MIRRORS & STYLING CHAIRS",
+        alt: "Makeup Sthalam private dressing suite with twin illuminated vanity mirrors and two black styling chairs",
+      },
+      {
         src: "/media/spaces/makeup/makeup-lounge.jpg",
         title: "Vanity & Lounge",
         subtitle: "ILLUMINATED MIRROR, GREEN VELVET SOFA & PREP AREA",
