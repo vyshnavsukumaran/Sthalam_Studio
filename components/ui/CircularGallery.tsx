@@ -98,11 +98,11 @@ const CLASSES = {
 };
 const STEPS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 const DEFAULT_ITEMS: CircularGalleryItem[] = [
-  { image: "/media/shooting-floor.webp", text: "Shooting Floor" },
-  { image: "/media/podcast-terracotta.webp", text: "Podcast Studio" },
-  { image: "/media/podcast-textured.webp", text: "Textured Relief" },
-  { image: "/media/podcast-cyan.webp", text: "Noir & Crimson" },
-  { image: "/media/changing-room.webp", text: "Prep Suite" },
+  { image: "/media/spaces/shooting/shooting-yellow-backdrop.jpg", text: "Shooting Floor" },
+  { image: "/media/spaces/podcast/podcast-terracotta-arch.jpg", text: "Podcast Studio" },
+  { image: "/media/spaces/podcast/podcast-teal-arch.jpg", text: "Textured Relief" },
+  { image: "/media/spaces/podcast/podcast-crimson-roundtable.jpg", text: "Noir & Crimson" },
+  { image: "/media/spaces/makeup/makeup-vanity.jpg", text: "Prep Suite" },
 ];
 
 const VERTEX = `#version 300 es

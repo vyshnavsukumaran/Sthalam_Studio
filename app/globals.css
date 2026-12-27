@@ -1277,7 +1277,8 @@ button {
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .2s ease, visibility 0s linear .2s;
+  /* Keep the wrapper visible until the panel and layers finish sliding out. */
+  transition: opacity 0s linear .65s, visibility 0s linear .65s;
 }
 .sm-root[data-position="left"] .sm-panel-wrap { left: 0; }
 .sm-root[data-position="right"] .sm-panel-wrap { right: 0; }
@@ -1286,11 +1287,7 @@ button {
   pointer-events: auto;
   opacity: 1;
   visibility: visible;
-  transition: opacity .2s ease;
-}
-
-.sm-root.is-open .sm-panel-wrap {
-  pointer-events: auto;
+  transition: opacity 0s linear 0s, visibility 0s linear 0s;
 }
 
 .sm-layers,
