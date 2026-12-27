@@ -257,20 +257,14 @@ export const studioSpaces: StudioSpace[] = [
         subtitle: "TEXTURED CYAN ARCH, BROWN ARMCHAIRS & ROUND TABLE",
         alt: "Podcast studio with a sculpted cyan-lit arch, two brown leather armchairs and broadcast microphones",
       },
-      {
-        src: "/media/spaces/podcast/podcast-mic-detail.jpg",
-        title: "Broadcast Detail",
-        subtitle: "BROADCAST MICROPHONE ON THE DARK SET",
-        alt: "Close-up of a broadcast podcast microphone against a dark studio backdrop and wooden ledge",
-      },
     ],
   },
   {
     slug: "makeup",
     title: "Makeup Sthalam",
     subtitle: "VANITY, HAIR AND WARDROBE SUITE",
-    coverImage: "/media/spaces/makeup/makeup-vanity.jpg",
-    coverAlt: "Makeup Sthalam private dressing suite with twin illuminated vanity mirrors and styling chairs",
+    coverImage: "/media/spaces/makeup/makeup-suite.jpg",
+    coverAlt: "Makeup Sthalam private dressing suite with twin illuminated vanity mirrors, styling chairs and a green velvet sofa",
     description:
       "Prepare comfortably in our spacious makeup room, thoughtfully designed to give artists and talent plenty of freedom and ease before stepping in front of the camera. Featuring two separate lighted vanity mirrors for clear, even facial lighting, the space also includes a dedicated changing area—making it a convenient, private spot for seamless styling and prep throughout your shoot.",
     specs: [
@@ -283,10 +277,10 @@ export const studioSpaces: StudioSpace[] = [
     ],
     gallery: [
       {
-        src: "/media/spaces/makeup/makeup-vanity.jpg",
+        src: "/media/spaces/makeup/makeup-suite.jpg",
         title: "Suite Overview",
-        subtitle: "TWIN WARM LED VANITY MIRRORS & STYLING CHAIRS",
-        alt: "Makeup Sthalam private dressing suite with twin illuminated vanity mirrors and two black styling chairs",
+        subtitle: "TWIN WARM LED VANITY MIRRORS, STYLING CHAIRS & GREEN VELVET LOUNGE",
+        alt: "Makeup Sthalam private dressing suite with twin illuminated vanity mirrors, two black styling chairs and a green velvet sofa",
       },
       {
         src: "/media/spaces/makeup/makeup-lounge.jpg",
