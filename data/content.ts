@@ -318,10 +318,17 @@ export interface HeroSlide {
 const curatedHeroSources: Array<{
   slug: StudioSpaceSlug;
   galleryIndex: number;
+  src?: string;
+  alt?: string;
   hasTrailer?: boolean;
 }> = [
   { slug: "shooting", galleryIndex: 0, hasTrailer: true },
-  { slug: "podcast", galleryIndex: 0 },
+  {
+    slug: "podcast",
+    galleryIndex: 0,
+    src: "/media/hero/hero-lounge.jpg",
+    alt: "Warm-toned podcast lounge at Sthalam with two rose upholstered armchairs, broadcast microphones and framed art",
+  },
   { slug: "shooting", galleryIndex: 2 },
   { slug: "podcast", galleryIndex: 3 },
   { slug: "makeup", galleryIndex: 0 },
@@ -334,8 +341,8 @@ export const heroSlides: HeroSlide[] = curatedHeroSources.map((entry, idx) => {
   const photo = space.gallery[entry.galleryIndex]!;
   return {
     id: `${entry.slug}-${idx}`,
-    src: photo.src,
-    alt: photo.alt,
+    src: entry.src ?? photo.src,
+    alt: entry.alt ?? photo.alt,
     hasTrailer: entry.hasTrailer,
   };
 });
