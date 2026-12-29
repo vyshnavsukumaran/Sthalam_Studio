@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Lilita_One, Manrope } from "next/font/google";
+import { Anton, Inter, Lilita_One, Manrope } from "next/font/google";
 import { site } from "@/data/content";
 import "./globals.css";
 
@@ -21,6 +21,13 @@ const logoFont = Lilita_One({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-logo",
+  display: "swap",
+});
+
+const heroFont = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-hero",
   display: "swap",
 });
 
@@ -60,7 +67,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable} ${logoFont.variable} bg-background`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${sans.variable} ${display.variable} ${logoFont.variable} ${heroFont.variable} bg-background`} data-scroll-behavior="smooth">
       <body className="font-sans">
         <a className="skip" href="#main">Skip to content</a>
         {children}

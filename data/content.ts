@@ -308,6 +308,47 @@ export const studioReel = {
   })),
 };
 
+export interface HeroSlide {
+  id: string;
+  src: string;
+  alt: string;
+  hasTrailer?: boolean;
+}
+
+const curatedHeroSources: Array<{
+  slug: StudioSpaceSlug;
+  galleryIndex: number;
+  hasTrailer?: boolean;
+}> = [
+  { slug: "shooting", galleryIndex: 0, hasTrailer: true },
+  { slug: "podcast", galleryIndex: 0 },
+  { slug: "shooting", galleryIndex: 2 },
+  { slug: "podcast", galleryIndex: 3 },
+  { slug: "makeup", galleryIndex: 0 },
+  { slug: "podcast", galleryIndex: 4 },
+  { slug: "shooting", galleryIndex: 1 },
+];
+
+export const heroSlides: HeroSlide[] = curatedHeroSources.map((entry, idx) => {
+  const space = studioSpaces.find((s) => s.slug === entry.slug)!;
+  const photo = space.gallery[entry.galleryIndex]!;
+  return {
+    id: `${entry.slug}-${idx}`,
+    src: photo.src,
+    alt: photo.alt,
+    hasTrailer: entry.hasTrailer,
+  };
+});
+
+export const heroContent = {
+  badge: "STHALAM STUDIO FLOORS",
+  title: "OUR SPACE YOUR VISION",
+  trailerVideo: prologue.video,
+  trailerVideoMobile: prologue.videoMobile,
+  trailerPoster: prologue.image,
+  trailerAlt: prologue.alt,
+};
+
 export const quote = {
   text: "Every great story begins with a place. Sthalam is where yours takes shape: a clean, open studio floor, ready for your lights, your camera and your crew. No clutter, no compromise, just space to create without limits. Rent it for a shoot, a reel, a launch or a session, and walk out with something you're proud of. You bring the vision. We hold the floor.",
 };

@@ -1,11 +1,11 @@
 import { Chrome } from "@/components/Chrome";
 import { ClosingPlate } from "@/components/ClosingPlate";
 import { CreatorHavenPackage } from "@/components/CreatorHavenPackage";
+import { ExploreSection } from "@/components/ExploreSection";
 import { FaqSection } from "@/components/FaqSection";
-import { WhySthalam } from "@/components/WhySthalam";
-import { RoomsJourney } from "@/components/RoomsJourney";
-import { StudioPrologue } from "@/components/StudioPrologue";
 import { GlobeTestimonialsSection } from "@/components/GlobeTestimonialsSection";
+import { HeroSlider } from "@/components/HeroSlider";
+import { WhySthalam } from "@/components/WhySthalam";
 import { site } from "@/data/content";
 
 const structuredData = {
@@ -33,9 +33,9 @@ export default function Home() {
       <Chrome />
 
       <main id="main">
-        <StudioPrologue />
+        <HeroSlider />
         <WhySthalam />
-        <RoomsJourney />
+        <ExploreSection />
         <GlobeTestimonialsSection />
         <FaqSection />
         <CreatorHavenPackage />
