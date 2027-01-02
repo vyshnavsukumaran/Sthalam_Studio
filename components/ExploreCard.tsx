@@ -70,7 +70,8 @@ export function ExploreCard({ item, index }: ExploreCardProps) {
           src={item.poster}
           alt={item.alt}
           fill
-          sizes="(max-width: 767px) 75vw, 42vw"
+          sizes="(max-width: 767px) 160vw, 55vw"
+          quality={92}
           className="ex-card__poster"
           priority={index === 0}
         />

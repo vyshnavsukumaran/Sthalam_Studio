@@ -25,7 +25,12 @@ export function SpaceDetailView({ space }: { space: StudioSpace }) {
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    sizes={index === 0 ? "100vw" : "(max-width: 680px) 100vw, 50vw"}
+                    sizes={
+                      index === 0
+                        ? "(max-width: 680px) 130vw, 100vw"
+                        : "(max-width: 680px) 130vw, 56vw"
+                    }
+                    quality={92}
                     preload={index === 0}
                   />
                 </div>

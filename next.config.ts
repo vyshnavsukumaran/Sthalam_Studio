@@ -16,7 +16,10 @@ const nextConfig: NextConfig = {
     "*.ngrok.io",
     "*.trycloudflare.com",
   ],
-  images: { qualities: [75, 85] },
+  images: {
+    qualities: [75, 85, 90, 92],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2048, 2560, 3200, 3840],
+  },
   async headers() {
     return [{
       source: "/:path*",

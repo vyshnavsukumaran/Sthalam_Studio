@@ -7,6 +7,12 @@ import { gsap } from "@/lib/gsap";
 
 const SWIPE_THRESHOLD = 40;
 
+/** Portrait crops of each hero master, pre-rendered for phones (see public/media/hero/mobile). */
+function mobileHeroSrc(src: string, width: 1080 | 1440) {
+  const file = src.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
+  return `/media/hero/mobile/${file}-${width}.webp`;
+}
+
 type TransitionState = {
   current: number;
   prev: number | null;
@@ -225,17 +231,26 @@ export function HeroSlider() {
               className="hero-slide"
               aria-hidden={idx !== activeIndex}
             >
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                sizes="100vw"
-                quality={85}
-                preload={idx === 0}
-                loading="eager"
-                draggable={false}
-                className="hero-slide__img"
-              />
+              <picture>
+                <source
+                  media="(max-width: 680px)"
+                  srcSet={`${mobileHeroSrc(slide.src, 1080)} 1080w, ${mobileHeroSrc(slide.src, 1440)} 1440w`}
+                  sizes="100vw"
+                  type="image/webp"
+                />
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  sizes="100vw"
+                  quality={92}
+                  preload={false}
+                  loading="eager"
+                  fetchPriority={idx === 0 ? "high" : undefined}
+                  draggable={false}
+                  className="hero-slide__img"
+                />
+              </picture>
             </div>
           ))}
         </div>
