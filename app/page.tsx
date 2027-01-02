@@ -5,6 +5,7 @@ import { ExploreSection } from "@/components/ExploreSection";
 import { FaqSection } from "@/components/FaqSection";
 import { GlobeTestimonialsSection } from "@/components/GlobeTestimonialsSection";
 import { HeroSlider } from "@/components/HeroSlider";
+import { Preloader } from "@/components/Preloader";
 import { WhySthalam } from "@/components/WhySthalam";
 import { site } from "@/data/content";
 
@@ -26,6 +27,7 @@ const structuredData = {
 export default function Home() {
   return (
     <>
+      <Preloader />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
