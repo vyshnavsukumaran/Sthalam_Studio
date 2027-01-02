@@ -17,6 +17,40 @@ export function bookingHref(space = "a studio booking") {
   return `${site.whatsappHref}?text=${encodeURIComponent(message)}`;
 }
 
+export const bookingForm = {
+  eyebrow: "Check availability",
+  title: "Find your studio slot.",
+  intro:
+    "Choose a preferred time in Kochi. Sthalam will confirm the slot and final price on WhatsApp.",
+  steps: [
+    { id: "session", label: "Session" },
+    { id: "slot", label: "Date & contact" },
+  ],
+  hours: { open: "06:00", close: "21:00" },
+  defaults: {
+    space: "Shooting Sthalam",
+    shootType: "Photography",
+    pkg: "Space only",
+    duration: "2 hours",
+  },
+  spaces: [
+    "Shooting Sthalam",
+    "Podcast Sthalam",
+    "Makeup Sthalam",
+    "Full premises",
+    "Not sure yet",
+  ],
+  shootTypes: ["Photography", "Podcast", "Video", "Product", "Reels", "Other"],
+  packages: ["Space only", "1 camera", "2 cameras", "3 cameras", "Not sure yet"],
+  durations: [
+    "1 hour",
+    "2 hours",
+    "3 hours",
+    "Half day (4–5 hours)",
+    "Full day (6 AM – 9 PM)",
+  ],
+};
+
 export const prologue = {
   marquee: "Sthalam · Studio Floors · ",
   subtitleLine1: "A shooting floor, multi-cam podcast studio,",
@@ -343,7 +377,7 @@ export const heroSlides: HeroSlide[] = curatedHeroSources.map((entry, idx) => {
     id: `${entry.slug}-${idx}`,
     src: entry.src ?? photo.src,
     alt: entry.alt ?? photo.alt,
-    hasTrailer: entry.hasTrailer,
+    hasTrailer: entry.hasTrailer ?? true,
   };
 });
 
